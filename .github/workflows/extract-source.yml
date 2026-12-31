@@ -25,3 +25,5 @@ jobs:
             git commit -m "Add PhoneDive project source files"
             git push
           fi
+
+# Trigger extraction workflow on repository updates.
