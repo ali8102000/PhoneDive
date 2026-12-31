@@ -1,0 +1,27 @@
+name: Extract PhoneDive source into repository
+on:
+  push:
+    paths:
+      - "phonedive-main.zip"
+      - ".github/workflows/extract-source.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract project files
+        run: |
+          unzip -q -o phonedive-main.zip
+          cp -a phonedive-main/. .
+          rm -rf phonedive-main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add PhoneDive project source files"
+            git push
+          fi
